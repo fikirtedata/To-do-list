@@ -1,0 +1,27 @@
+from django.shortcuts import render
+
+# Create your views here.
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import render, redirect
+from .forms import TaskForm
+from .models import Task
+
+@login_required
+def dashboard(request):
+    form = TaskForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        task = form.save(commit=False)
+        task.user = request.user
+        task.save()
+        return redirect('dashboard')
+    tasks = Task.objects.filter(user=request.user)
+    return render(request, 'tracker/dashboard.html', {'form': form, 'tasks': tasks})
+
+def signup(request):
+    form = UserCreationForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        login(request, form.save())
+        return redirect('dashboard')
+    return render(request, 'tracker/signup.html', {'form': form})
