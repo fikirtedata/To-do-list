@@ -1,0 +1,4 @@
+in mmodels
+user -importit from djanog
+task- write a class with attribute user,name datte and status of being complited or not
+    - this is tabele so in class task(models.model) conisde it as table
