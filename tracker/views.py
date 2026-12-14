@@ -18,17 +18,23 @@ def dashboard(request):
         return redirect('dashboard')
     tasks = Task.objects.filter(user=request.user)
     return render(request, 'tracker/dashboard.html', {'form': form, 'tasks': tasks})
-
+@login_required
 def signup(request):
     form = UserCreationForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         login(request, form.save())
         return redirect('dashboard')
     return render(request, 'tracker/signup.html', {'form': form})
-
+@login_required
 def mark_done(request, pk):
     task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == 'POST':
-        task.status = 
-        task.______()
+        task.status =True
+        task.save()
+    return redirect('dashboard')
+@login_required
+def delete_task(request, pk):
+    task = get_object_or_404(Task, pk=pk, user=request.user)
+    if request.method == 'POST':
+        task.delete()
     return redirect('dashboard')

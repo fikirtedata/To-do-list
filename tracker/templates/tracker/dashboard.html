@@ -24,4 +24,9 @@
             <button type="submit">Done</button>
         </form>
     {% endif %}
+    <!-- dashboard.html, after {% endif %} -->
+<form method="post" action="{% url 'delete_task' task.id %}" style="display:inline">
+    {% csrf_token %}
+    <button type="submit" onclick="return confirm('Delete this task?')">Delete</button>
+</form>
 </li>
