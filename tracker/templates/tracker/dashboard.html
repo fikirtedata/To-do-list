@@ -13,3 +13,15 @@
         <li>No tasks yet.</li>
     {% endfor %}
 </ul>
+<li>
+    {{ task.name }} - {{ task.date }}
+
+    {% if task.status %}
+        ✅ Done
+    {% else %}
+        <form method="post" action="{% url 'mark_done' task.id %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit">Done</button>
+        </form>
+    {% endif %}
+</li>

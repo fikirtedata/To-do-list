@@ -25,3 +25,10 @@ def signup(request):
         login(request, form.save())
         return redirect('dashboard')
     return render(request, 'tracker/signup.html', {'form': form})
+
+def mark_done(request, pk):
+    task = get_object_or_404(Task, pk=pk, user=request.user)
+    if request.method == 'POST':
+        task.status = 
+        task.______()
+    return redirect('dashboard')
